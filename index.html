@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real-time Stock Market Radar</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="topbar">
+      <div>
+        <div class="app-title">Real-time Stock Market Radar</div>
+        <div class="app-subtitle">Live intraday prices • Watchlist • News</div>
+      </div>
+      <div class="status-block">
+        <div class="small">API: <span id="apiStatus">Not connected</span></div>
+        <div class="small note">Replace the API key in <code>app.js</code></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="col-left">
+        <div class="panel">
+          <h2>Search / Add to Radar</h2>
+          <form id="searchForm" class="search-form">
+            <div class="row">
+              <input id="symbolInput" placeholder="Symbol, e.g. RELIANCE or RELIANCE.BSE or AAPL" />
+              <select id="intervalSelect">
+                <option value="5min">5 min</option>
+                <option value="15min">15 min</option>
+                <option value="30min">30 min</option>
+                <option value="60min">60 min</option>
+                <option value="DAILY">Daily</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button id="addBtn" class="btn btn-primary">Add / Show</button>
+              <button id="clearBtn" type="button" class="btn btn-ghost">Clear</button>
+              <div id="formMessage" class="msg small"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel overview-panel">
+          <h2>Overview</h2>
+          <div class="overview-grid">
+            <div class="card"><div class="label">Symbol</div><div id="ovSymbol" class="value">—</div></div>
+            <div class="card"><div class="label">Price</div><div id="ovPrice" class="value">—</div></div>
+            <div class="card"><div class="label">Change %</div><div id="ovChange" class="value">—</div></div>
+            <div class="card"><div class="label">Volume</div><div id="ovVol" class="value small">—</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Price Chart</h2>
+          <div class="chart-wrap">
+            <canvas id="priceChart"></canvas>
+            <div id="chartNote" class="small">Chart shows the latest intraday points after query.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-right">
+        <div class="panel">
+          <h2>Watchlist</h2>
+          <table>
+            <thead><tr><th>Symbol</th><th>Price</th><th>Change%</th><th>Updated</th><th></th></tr></thead>
+            <tbody id="watchlistBody"><tr><td colspan="5" class="small">No items. Add a symbol above.</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Activity</h2>
+          <ul id="activityList" class="list"><li class="small">Ready</li></ul>
+        </div>
+
+        <div class="panel">
+          <h2>News</h2>
+          <ul id="newsList" class="list"><li class="small">No news available.</li></ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">Built with ❤️ • Using  HTML  CSS  JavaScript • (Demo Project)</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
