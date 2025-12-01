@@ -33,5 +33,5 @@ Allows users to build custom watchlists.
 
 🌟 Author
 
-Your Name
+Om Gharte
 GitHub: https://github.com/dev-chinmay-lab
