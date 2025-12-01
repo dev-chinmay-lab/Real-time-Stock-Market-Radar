@@ -25,7 +25,7 @@ Triggers alerts based on your thresholds.
 Allows users to build custom watchlists.
 
 🛠️ Future Enhancements ---
-💡 AI-based signal scoring
+💡 AI-based signal scoring and news sentiment analysis
 📈 Technical indicator overlays (EMA, RSI, MACD)
 🔔 Push notifications
 🌐 Multi-market support
